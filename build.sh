@@ -136,7 +136,7 @@ fi
 # ---- 6. build libfabric --------------------------------------------------
 log "building libfabric (-> $INSTALL)"
 ./autogen.sh
-./configure --prefix="$INSTALL"
+./configure CFLAGS="-DUSE_DPDK" --prefix="$INSTALL" --enable-debug
 make -j"$JOBS"
 make install
 
@@ -144,7 +144,7 @@ make install
 log "building fabtests"
 cd fabtests
 ./autogen.sh
-./configure --prefix="$INSTALL" --with-libfabric="$INSTALL"
+./configure CFLAGS="-DUSE_DPDK" --prefix="$INSTALL" --with-libfabric="$INSTALL" --enable-debug 
 make -j"$JOBS"
 make install
 cd ..
